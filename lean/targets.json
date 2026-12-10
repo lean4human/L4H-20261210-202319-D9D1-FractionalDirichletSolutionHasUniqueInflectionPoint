@@ -24,6 +24,30 @@
           "value": "定理 5.2 保证二阶导数在区间内部至少有一个零点。猜想问该零点是否总是唯一，以及解的凹凸性是否在该点转换。"
         }
       },
+      "review": {
+        "boundary_cases": "The order endpoints are excluded. The representative satisfies both homogeneous endpoint values, the forcing is allowed to vary at zero, and its weighted limit at zero is from the right.",
+        "correspondence": {
+          "conclusion": "The existential witness is a zero of the ordinary second derivative in the open unit interval. Every other interior zero must equal it, and all sufficiently close pairs on opposite sides must have a negative product of curvatures.",
+          "correspondence": "The paper’s continuity of the second derivative in the interior supports the derivative notation, and the sign neighborhood can be shrunk inside the interval in either direction of the correspondence.",
+          "definitions": "Definition 1.1 specializes to the left-sided integral with lower limit zero. Equations (6) and (7) identify the homogeneous Dirichlet weak solution with the function defined in Lean.",
+          "hypotheses": "The strict order bounds and all six assumptions of Theorem 5.2 are explicit. These comprise two regularity properties, an endpoint value, nonnegativity, nontriviality and the weighted right limit.",
+          "reviewer": "site-review-ivq8PRw7DXQ5I-dK_7t860Fm-EXhwX9_c7FAfqJKLho",
+          "scope": "The target is the whole affirmative universal conjecture. The fixed prior solution proves its negation by refuting uniqueness at a specific admissible order and forcing.",
+          "source_statement": "Li, Morgan and Siegrist’s Conjecture 6.1 in Section 6 of the Springer version of record asks for exactly one interior zero and sign change at that zero."
+        },
+        "dependencies": "The interpretation of the explicit solution and its interior regularity comes from the source’s Section 3 and Lemma 5.2. The Lean target uses Mathlib for the real fractional-integral expression, interval predicates, limits and derivatives.",
+        "domains": "The order and forcing values are real. The forcing assumptions use [0,1] and (0,1] as specified, while both curvature zeros and the sign neighborhood are interior.",
+        "evidence": {
+          "audit_sha256": "c9c759f219cfe6f4e10e15c712d7e75c0a8026b86a969373d64872d06fe48970",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6003059acfe5a8559dc97d28d67ba9519d8988419302eab28c64d1b420667ef5"
+        },
+        "nonvacuity": "The fixed certificate exhibits the admissible polynomial forcing at α = 3/2. Theorem 5.2 supplies an interior zero under these hypotheses, and the sign condition ranges over nonempty one-sided neighborhoods.",
+        "preparer": "site-publication-8941b461184e72cc6d9e445e0d5ce9bded8b8ca4",
+        "reviewer": "site-review-ivq8PRw7DXQ5I-dK_7t860Fm-EXhwX9_c7FAfqJKLho",
+        "source_sha256": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b",
+        "target_digest": "3c27d9f46a27f1c541c921dce2b35ffe2e93544eaebeb18d5ab8990e640e8d74"
+      },
       "source": {
         "authors": [
           "Yulong Li",
@@ -36,7 +60,7 @@
         "revision": "8941b461184e72cc6d9e445e0d5ce9bded8b8ca4",
         "sha256": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c27d9f46a27f1c541c921dce2b35ffe2e93544eaebeb18d5ab8990e640e8d74"
     }
   }
