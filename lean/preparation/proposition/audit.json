@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order bounds exclude 1 and 2, and the forcing restrictions have the stated endpoint meanings.",
+      "clause": "universal-orders-and-forcings",
+      "conclusion": "Each admissible pair must yield exactly one interior curvature zero with a sign change there.",
+      "definitions": "The real function f represents the forcing on the unit interval through a total real extension.",
+      "dependencies": "Conjecture 6.1 imports the hypotheses of Theorem 5.2 and uses the solution in equations (6) and (7).",
+      "hypotheses": "The strict bounds on α and all six conditions of Theorem 5.2 precede the existential conclusion.",
+      "nonvacuity": "The fixed certificate records an admissible pair at order three halves, so the universal domain is inhabited.",
+      "quantifiers": "The statement binds every real order and then every real-valued forcing at that order.",
+      "scope_and_credit": "The universal conjecture belongs to Yulong Li, Rachel Morgan and Michael Siegrist. The later refutation is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x equal to zero the interval integral vanishes, agreeing with the continuous extension for the given forcing.",
+      "clause": "left-sided-fractional-integral",
+      "conclusion": "The definition supplies the two integrals used to form the solution at x and the boundary correction at one.",
+      "definitions": "The Gamma reciprocal multiplies the integral from zero to x with real-power kernel (x − t) to the order minus one.",
+      "dependencies": "The Lean definition uses the interval integral, real powers and Real.Gamma from the imported Mathlib environment.",
+      "hypotheses": "In the target α exceeds one and f is continuous on the closed unit interval, so the defining integral is finite for the represented solution.",
+      "nonvacuity": "The hypotheses include continuous polynomial forcings, whose integrals are defined throughout the unit interval.",
+      "quantifiers": "Definition 1.1 is stated for any positive order wherever its integral is finite. The target uses order α for the forcing f.",
+      "scope_and_credit": "Definition 1.1 cites Kilbas, Srivastava and Trujillo. The manuscript specializes its lower integration endpoint to zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the fractional integral and the positive power of zero vanish. At one the two terms cancel.",
+      "clause": "dirichlet-solution-representation",
+      "conclusion": "The Lean definition fixes exactly the representative whose ordinary second derivative occurs in the conjecture.",
+      "definitions": "Substitution of c from equation (7) gives the fractional integral at x minus its value at one times x to the power α − 1.",
+      "dependencies": "The source establishes the bridge from the fractional Sobolev weak formulation to equation (7). The target uses the resulting function directly.",
+      "hypotheses": "The manuscript identifies the function using the left-sided homogeneous Dirichlet problem and the source’s weak-solution framework.",
+      "nonvacuity": "The fixed certificate applies this representation to a specific admissible polynomial and the order three halves.",
+      "quantifiers": "For each admissible order and forcing, equation (7) specifies a single continuous representative on the closed unit interval.",
+      "scope_and_credit": "The original paper cites work of Li, Telyakovskiy and Çelik and of Li and Ginting for the weak-solution framework.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Continuity includes zero and one. Differentiability on Ioc excludes zero and is relative to the interval at one.",
+      "clause": "forcing-regularity",
+      "conclusion": "These two predicates restrict the forcing in the implication that leads to the curvature conclusion.",
+      "definitions": "ContinuousOn expresses continuity on Icc 0 1, and ContDiffOn of order one uses Ioc 0 1.",
+      "dependencies": "The regularity is used under Theorem 5.2. Lemma 5.2 supplies continuity of the solution’s second derivative in the interior.",
+      "hypotheses": "The closed-interval continuity and the first-order regularity on the left-open interval both appear in Theorem 5.2.",
+      "nonvacuity": "The admissible polynomial in the cited certificate is continuously differentiable on all of the real line.",
+      "quantifiers": "Continuity and first-order continuous differentiability are required of each universally quantified forcing on their respective intervals.",
+      "scope_and_credit": "These two regularity conditions come from Li, Morgan and Siegrist’s Theorem 5.2 as incorporated by Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints occur in the two membership domains. A nonzero witness can never be at one because of f(1) = 0.",
+      "clause": "forcing-endpoint-and-nontriviality",
+      "conclusion": "These hypotheses restrict admissible forcings before the existence, uniqueness and sign-change conclusions are asserted.",
+      "definitions": "The predicate f x ≠ 0 at an interval point expresses that the forcing is not identically zero on the interval.",
+      "dependencies": "The three conjuncts occur together in Hypotheses and use the usual order and closed interval on the reals.",
+      "hypotheses": "The three forcing requirements are f(1) = 0, nonnegativity on [0,1], and nontriviality on [0,1].",
+      "nonvacuity": "The certificate’s polynomial meets the endpoint constraint, is nonnegative on the unit interval and has value one at zero.",
+      "quantifiers": "The boundary value is at one, nonnegativity holds at every point of the closed interval, and nontriviality requires one witness there.",
+      "scope_and_credit": "The conditions come verbatim in mathematical content from the original authors’ Theorem 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive because α is below two. The right-hand filter excludes x equal to zero.",
+      "clause": "weighted-right-limit",
+      "conclusion": "The Tendsto clause is the sixth forcing condition required before the curvature conclusion can be used.",
+      "definitions": "The Lean one-sided neighborhood 𝓝[>] 0 and the ordinary derivative encode approach from above and the original f prime.",
+      "dependencies": "The derivative in this limit is evaluated at interior points sufficiently near zero, where interval C¹ regularity supplies it.",
+      "hypotheses": "The weight is x to the power (3 − α)/(2 − α) and multiplies the derivative, with limit equal to zero.",
+      "nonvacuity": "The fixed polynomial witness has bounded derivative near zero and satisfies this weighted limit at order three halves.",
+      "quantifiers": "For each admissible order and forcing the weighted expression tends to zero along points strictly to the right of zero.",
+      "scope_and_credit": "This is the additional weighted limit in the original authors’ Theorem 5.2. The limit is used at the same α as the solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ioo 0 1 excludes endpoints from both the witness and the uniqueness test. Lemma 5.2 supplies the classical interior derivative.",
+      "clause": "existence-and-uniqueness-of-the-interior-zero",
+      "conclusion": "The target demands one interior zero and excludes any other interior zero, including a zero without a sign change.",
+      "definitions": "Lean iteratedDeriv 2 of the equation (7) function denotes the ordinary second derivative tested in the conjecture.",
+      "dependencies": "The source supplies the solution identification and the interior differentiability. The target explicitly types the zero and uniqueness conditions.",
+      "hypotheses": "The existence and uniqueness clauses both follow the same full Hypotheses α f antecedent.",
+      "nonvacuity": "Theorem 5.2 supplies at least one interior zero. The fixed refutation uses an admissible solution with two distinct interior zeros.",
+      "quantifiers": "After fixing α and f, one interior ξ must be a zero, and every interior η with zero second derivative must equal ξ.",
+      "scope_and_credit": "Uniqueness is a clause of the original Conjecture 6.1. The fixed Trureturing result refutes the universal conjunction through this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean radius can be shrunk below ξ and 1 − ξ because ξ is interior. The strict inequalities keep the test points off the endpoints and ξ.",
+      "clause": "sign-change-at-the-same-zero",
+      "conclusion": "The target requires local sign change at the unique zero and permits both orientations of the change.",
+      "definitions": "A strictly negative product means opposite nonzero signs, and applying it to every pair fixes the sign on each side.",
+      "dependencies": "Section 2 defines inflection by opposite one-sided concavities. Lemma 5.2 supplies interior second differentiability for their curvature interpretation.",
+      "hypotheses": "The sign clause shares the admissible order and forcing and the zero and uniqueness conditions in the preceding conjuncts.",
+      "nonvacuity": "Every positive radius gives points on both sides. Under uniqueness, the weak signs permitted by the source’s concavity definition become strict on the smaller punctured neighborhood.",
+      "quantifiers": "For the very same ξ there must exist a positive radius for which every pair of points on opposite sides satisfies the sign inequality.",
+      "scope_and_credit": "The sign-change assertion is the second sentence of the original Conjecture 6.1 and shares the same zero as its first sentence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6003059acfe5a8559dc97d28d67ba9519d8988419302eab28c64d1b420667ef5",
+  "repository": "lean4human/L4H-20261210-202319-D9D1-FractionalDirichletSolutionHasUniqueInflectionPoint",
+  "reviewer_operation": "site-review-ivq8PRw7DXQ5I-dK_7t860Fm-EXhwX9_c7FAfqJKLho",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The version of record, frozen manuscript and Target.lean agree on the entire affirmative statement of Conjecture 6.1. Definition 1.1 and equations (6) and (7) identify the represented solution. Theorem 5.2 supplies all six forcing assumptions and the order range. The conclusion requires both uniqueness among all interior zeros and a sign change at that same zero. Section 2 and Lemma 5.2 justify the one-sided curvature interpretation, and on shrinking the positive radius, the compared points lie in the open unit interval. The later fixed disproof addresses this full universal conjecture by contradicting its uniqueness clause.",
+  "source_digest": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b",
+  "target_id": "proposition"
+}

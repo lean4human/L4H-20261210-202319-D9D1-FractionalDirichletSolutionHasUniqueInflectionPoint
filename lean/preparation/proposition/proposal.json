@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real order $1<\\alpha<2$ and every forcing $f$ satisfying the assumptions below",
+      "id": "universal-orders-and-forcings",
+      "lean_fragment": "∀ α : ℝ, 1 < α → α < 2 → ∀ f : ℝ → ℝ, LiMorganSiegristConcavity.Hypotheses α f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\beta>0$, the left-sided Riemann–Liouville fractional integral with lower endpoint zero is given by the following formula whenever the integral is finite.\n$$\n(\\mathcal{I}_{0+}^{\\beta}u)(x)=\\frac{1}{\\Gamma(\\beta)}\n\\int_0^x (x-t)^{\\beta-1}u(t)\\,dt,\\qquad 0<x\\le 1.\n$$\nAt zero, the integral of the continuous forcing is defined by continuity.",
+      "id": "left-sided-fractional-integral",
+      "lean_fragment": "noncomputable def LiMorganSiegristConcavity.rlIntegral (α : ℝ) (u : ℝ → ℝ) (x : ℝ) : ℝ :=\n  (Gamma α)⁻¹ * ∫ t in (0 : ℝ)..x, (x - t) ^ (α - 1) * u t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $F$ be the unique weak solution of the homogeneous Dirichlet problem\n$$\n\\mathcal{D}_{0+}^{\\alpha}F(x)=f(x),\\quad x\\in(0,1),\n\\qquad F(0)=F(1)=0.\n$$\nEquation (7) gives its integral representation\n$$\nF(x)=(\\mathcal{I}_{0+}^{\\alpha}f)(x)-(\\mathcal{I}_{0+}^{\\alpha}f)(1)x^{\\alpha-1},\n\\qquad 0\\le x\\le 1.\n$$",
+      "id": "dirichlet-solution-representation",
+      "lean_fragment": "noncomputable def LiMorganSiegristConcavity.solution (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=\n  LiMorganSiegristConcavity.rlIntegral α f x -\n    LiMorganSiegristConcavity.rlIntegral α f 1 * x ^ (α - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the real-valued forcing satisfies $f\\in C([0,1])\\cap C^1((0,1])$",
+      "id": "forcing-regularity",
+      "lean_fragment": "ContinuousOn f (Icc 0 1) ∧ ContDiffOn ℝ 1 f (Ioc 0 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(1)=0$. On $[0,1]$, it satisfies $f\\ge 0$ and $f\\not\\equiv 0$.",
+      "id": "forcing-endpoint-and-nontriviality",
+      "lean_fragment": "f 1 = 0 ∧\n    (∀ x ∈ Icc (0 : ℝ) 1, 0 ≤ f x) ∧ (∃ x ∈ Icc (0 : ℝ) 1, f x ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighted right-hand limit is\n$$\n\\lim_{x\\to0^+}x^{\\frac{3-\\alpha}{2-\\alpha}}f'(x)=0.\n$$",
+      "id": "weighted-right-limit",
+      "lean_fragment": "Tendsto (fun x => x ^ ((3 - α) / (2 - α)) * deriv f x) (𝓝[>] 0) (𝓝 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 6.1 asserts that $F''$ has exactly one zero $\\xi\\in(0,1)$",
+      "id": "existence-and-uniqueness-of-the-interior-zero",
+      "lean_fragment": "∃ ξ ∈ Ioo (0 : ℝ) 1, iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) ξ = 0 ∧\n      (∀ η ∈ Ioo (0 : ℝ) 1,\n        iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) η = 0 → η = ξ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sign change means that some $\\delta>0$ satisfies $(\\xi-\\delta,\\xi+\\delta)\\subset(0,1)$ and $F''(y)F''(z)<0$ whenever $\\xi-\\delta<y<\\xi<z<\\xi+\\delta$. Thus $\\xi$ is the unique inflection point of $F$.",
+      "id": "sign-change-at-the-same-zero",
+      "lean_fragment": "∃ δ > 0, ∀ y z : ℝ, ξ - δ < y → y < ξ → ξ < z → z < ξ + δ →\n        iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) y *\n          iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) z < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8941b461184e72cc6d9e445e0d5ce9bded8b8ca4",
+  "reading": {
+    "en": {
+      "contribution": "The target writes the weak solution using equation (7) and makes the two curvature requirements explicit for every admissible real order and forcing.",
+      "credit": "Yulong Li, Rachel Morgan and Michael Siegrist posed Conjecture 6.1 and proved the preceding existence theorem. Trureturing later gave the fixed formal refutation of the conjecture.",
+      "motivation": "Theorem 5.2 gives an interior zero of the second derivative for admissible forcing. The conjecture asks whether that zero is always unique and changes the concavity of the solution.",
+      "statement": "For every real order $1<\\alpha<2$ and every forcing $f$ satisfying the assumptions below, let $F$ be the unique weak solution of the homogeneous Dirichlet problem\n$$\n\\mathcal{D}_{0+}^{\\alpha}F(x)=f(x),\\quad x\\in(0,1),\n\\qquad F(0)=F(1)=0.\n$$\nEquation (7) gives its integral representation\n$$\nF(x)=(\\mathcal{I}_{0+}^{\\alpha}f)(x)-(\\mathcal{I}_{0+}^{\\alpha}f)(1)x^{\\alpha-1},\n\\qquad 0\\le x\\le 1.\n$$\nConjecture 6.1 asserts that $F''$ has exactly one zero $\\xi\\in(0,1)$ and changes sign there. The sign change means that some $\\delta>0$ satisfies $(\\xi-\\delta,\\xi+\\delta)\\subset(0,1)$ and $F''(y)F''(z)<0$ whenever $\\xi-\\delta<y<\\xi<z<\\xi+\\delta$. Thus $\\xi$ is the unique inflection point of $F$.",
+      "title": "Li, Morgan and Siegrist’s Conjecture 6.1 on Uniqueness of the Concavity Transition"
+    },
+    "zh": {
+      "contribution": "Lean 目标采用式 (7) 表示弱解，并对每个满足条件的实数阶和源项写明两项要求，即内点零点唯一且在该点变号。",
+      "credit": "Yulong Li、Rachel Morgan 和 Michael Siegrist 提出猜想 6.1 并证明此前的存在性定理。Trureturing 后来给出了固定版本的形式化否证。",
+      "motivation": "定理 5.2 保证对于满足假设的源项，解的二阶导数至少有一个内点零点。猜想问该零点是否总是唯一，以及二阶导数是否在该点变号。",
+      "statement": "对任意实数阶 $1<\\alpha<2$ 及满足下列假设的任意源项 $f$，令 $F$ 为齐次狄利克雷问题的唯一弱解\n$$\n\\mathcal{D}_{0+}^{\\alpha}F(x)=f(x),\\quad x\\in(0,1),\n\\qquad F(0)=F(1)=0.\n$$\n式 (7) 给出它的积分表示\n$$\nF(x)=(\\mathcal{I}_{0+}^{\\alpha}f)(x)-(\\mathcal{I}_{0+}^{\\alpha}f)(1)x^{\\alpha-1},\n\\qquad 0\\le x\\le 1.\n$$\n猜想 6.1 断言，$F''$ 恰有一个区间内零点 $\\xi\\in(0,1)$，且在该点变号。这里的变号指存在 $\\delta>0$，使得 $(\\xi-\\delta,\\xi+\\delta)\\subset(0,1)$，且每当 $\\xi-\\delta<y<\\xi<z<\\xi+\\delta$ 时都有 $F''(y)F''(z)<0$。因此 $\\xi$ 是 $F$ 的唯一拐点。",
+      "title": "Li、Morgan 和 Siegrist 关于凹凸性转换唯一性的猜想 6.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-202319-D9D1-FractionalDirichletSolutionHasUniqueInflectionPoint",
+  "review_scope": {
+    "boundary_cases": "The order endpoints are excluded. The representative satisfies both homogeneous endpoint values, the forcing is allowed to vary at zero, and its weighted limit at zero is from the right.",
+    "correspondence": {
+      "conclusion": "The existential witness is a zero of the ordinary second derivative in the open unit interval. Every other interior zero must equal it, and all sufficiently close pairs on opposite sides must have a negative product of curvatures.",
+      "correspondence": "The paper’s continuity of the second derivative in the interior supports the derivative notation, and the sign neighborhood can be shrunk inside the interval in either direction of the correspondence.",
+      "definitions": "Definition 1.1 specializes to the left-sided integral with lower limit zero. Equations (6) and (7) identify the homogeneous Dirichlet weak solution with the function defined in Lean.",
+      "hypotheses": "The strict order bounds and all six assumptions of Theorem 5.2 are explicit. These comprise two regularity properties, an endpoint value, nonnegativity, nontriviality and the weighted right limit.",
+      "reviewer": "site-review-ivq8PRw7DXQ5I-dK_7t860Fm-EXhwX9_c7FAfqJKLho",
+      "scope": "The target is the whole affirmative universal conjecture. The fixed prior solution proves its negation by refuting uniqueness at a specific admissible order and forcing.",
+      "source_statement": "Li, Morgan and Siegrist’s Conjecture 6.1 in Section 6 of the Springer version of record asks for exactly one interior zero and sign change at that zero."
+    },
+    "dependencies": "The interpretation of the explicit solution and its interior regularity comes from the source’s Section 3 and Lemma 5.2. The Lean target uses Mathlib for the real fractional-integral expression, interval predicates, limits and derivatives.",
+    "domains": "The order and forcing values are real. The forcing assumptions use [0,1] and (0,1] as specified, while both curvature zeros and the sign neighborhood are interior.",
+    "nonvacuity": "The fixed certificate exhibits the admissible polynomial forcing at α = 3/2. Theorem 5.2 supplies an interior zero under these hypotheses, and the sign condition ranges over nonempty one-sided neighborhoods.",
+    "preparer": "site-publication-8941b461184e72cc6d9e445e0d5ce9bded8b8ca4",
+    "reviewer": "site-review-ivq8PRw7DXQ5I-dK_7t860Fm-EXhwX9_c7FAfqJKLho",
+    "source_sha256": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b",
+    "target_digest": "3c27d9f46a27f1c541c921dce2b35ffe2e93544eaebeb18d5ab8990e640e8d74"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yulong Li",
+      "Rachel Morgan",
+      "Michael Siegrist"
+    ],
+    "locator": "Section 6, Conjecture 6.1 (Uniqueness of the concavity transition).",
+    "path": "README.md",
+    "prior_credit": "Li, Morgan and Siegrist proved the endpoint concavity conclusions and existence of an interior zero in Theorem 5.2 and posed the uniqueness and sign-change conjecture in Section 6. The article cites Kilbas, Srivastava and Trujillo for the Riemann–Liouville operators. It cites work by Li, Telyakovskiy and Çelik and by Li and Ginting for the weak-solution framework surrounding equation (7). Trureturing refuted Conjecture 6.1 by giving an admissible forcing with two distinct interior zeros of the second derivative.",
+    "revision": "8941b461184e72cc6d9e445e0d5ce9bded8b8ca4",
+    "sha256": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b"
+  },
+  "source_digest": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b",
+  "sources": {
+    "README.md": {
+      "sha256": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\nopen Real Set Filter Topology\n\n/-- The left-sided Riemann–Liouville integral with lower endpoint zero. -/\nnoncomputable def LiMorganSiegristConcavity.rlIntegral (α : ℝ) (u : ℝ → ℝ) (x : ℝ) : ℝ :=\n  (Gamma α)⁻¹ * ∫ t in (0 : ℝ)..x, (x - t) ^ (α - 1) * u t\n\n/-- The solution with zero boundary values, given by equation (7). -/\nnoncomputable def LiMorganSiegristConcavity.solution (α : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=\n  LiMorganSiegristConcavity.rlIntegral α f x -\n    LiMorganSiegristConcavity.rlIntegral α f 1 * x ^ (α - 1)\n\n/-- The forcing assumptions in Theorem 5.2. -/\ndef LiMorganSiegristConcavity.Hypotheses (α : ℝ) (f : ℝ → ℝ) : Prop :=\n  ContinuousOn f (Icc 0 1) ∧ ContDiffOn ℝ 1 f (Ioc 0 1) ∧ f 1 = 0 ∧\n    (∀ x ∈ Icc (0 : ℝ) 1, 0 ≤ f x) ∧ (∃ x ∈ Icc (0 : ℝ) 1, f x ≠ 0) ∧\n    Tendsto (fun x => x ^ ((3 - α) / (2 - α)) * deriv f x) (𝓝[>] 0) (𝓝 0)\n\n/-- Conjecture 6.1 of Li, Morgan and Siegrist. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℝ, 1 < α → α < 2 → ∀ f : ℝ → ℝ, LiMorganSiegristConcavity.Hypotheses α f →\n    ∃ ξ ∈ Ioo (0 : ℝ) 1, iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) ξ = 0 ∧\n      (∀ η ∈ Ioo (0 : ℝ) 1,\n        iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) η = 0 → η = ξ) ∧\n      ∃ δ > 0, ∀ y z : ℝ, ξ - δ < y → y < ξ → ξ < z → z < ξ + δ →\n        iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) y *\n          iteratedDeriv 2 (LiMorganSiegristConcavity.solution α f) z < 0\n",
+    "state": "preparing",
+    "target_digest": "3c27d9f46a27f1c541c921dce2b35ffe2e93544eaebeb18d5ab8990e640e8d74"
+  },
+  "target_id": "proposition"
+}
