@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-202319-D9D1-FractionalDirichletSolutionHasUniqueInflectionPoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real order $1<\\alpha<2$ and every forcing $f$ satisfying the assumptions below, let $F$ be the unique weak solution of the homogeneous Dirichlet problem\n$$\n\\mathcal{D}_{0+}^{\\alpha}F(x)=f(x),\\quad x\\in(0,1),\n\\qquad F(0)=F(1)=0.\n$$\nEquation (7) gives its integral representation\n$$\nF(x)=(\\mathcal{I}_{0+}^{\\alpha}f)(x)-(\\mathcal{I}_{0+}^{\\alpha}f)(1)x^{\\alpha-1},\n\\qquad 0\\le x\\le 1.\n$$\nConjecture 6.1 asserts that $F''$ has exactly one zero $\\xi\\in(0,1)$ and changes sign there. The sign change means that some $\\delta>0$ satisfies $(\\xi-\\delta,\\xi+\\delta)\\subset(0,1)$ and $F''(y)F''(z)<0$ whenever $\\xi-\\delta<y<\\xi<z<\\xi+\\delta$. Thus $\\xi$ is the unique inflection point of $F$.",
+          "title": "Li, Morgan and Siegrist’s Conjecture 6.1 on Uniqueness of the Concavity Transition",
+          "value": "The conjecture asks whether the interior zero guaranteed by Theorem 5.2 is always unique and is a point where the solution changes concavity."
+        },
+        "zh": {
+          "statement": "对任意实数阶 $1<\\alpha<2$ 及满足下列假设的任意源项 $f$，令 $F$ 为齐次狄利克雷问题的唯一弱解\n$$\n\\mathcal{D}_{0+}^{\\alpha}F(x)=f(x),\\quad x\\in(0,1),\n\\qquad F(0)=F(1)=0.\n$$\n式 (7) 给出它的积分表示\n$$\nF(x)=(\\mathcal{I}_{0+}^{\\alpha}f)(x)-(\\mathcal{I}_{0+}^{\\alpha}f)(1)x^{\\alpha-1},\n\\qquad 0\\le x\\le 1.\n$$\n猜想 6.1 断言，$F''$ 恰有一个区间内零点 $\\xi\\in(0,1)$，且在该点变号。这里的变号指存在 $\\delta>0$，使得 $(\\xi-\\delta,\\xi+\\delta)\\subset(0,1)$，且每当 $\\xi-\\delta<y<\\xi<z<\\xi+\\delta$ 时都有 $F''(y)F''(z)<0$。因此 $\\xi$ 是 $F$ 的唯一拐点。",
+          "title": "Li、Morgan 和 Siegrist 关于凹凸性转换唯一性的猜想 6.1",
+          "value": "定理 5.2 保证二阶导数在区间内部至少有一个零点。猜想问该零点是否总是唯一，以及解的凹凸性是否在该点转换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yulong Li",
+          "Rachel Morgan",
+          "Michael Siegrist"
+        ],
+        "locator": "Section 6, Conjecture 6.1 (Uniqueness of the concavity transition).",
+        "path": "README.md",
+        "prior_credit": "Li, Morgan and Siegrist proved the endpoint concavity conclusions and existence of an interior zero in Theorem 5.2 and posed the uniqueness and sign-change conjecture in Section 6. The article cites Kilbas, Srivastava and Trujillo for the Riemann–Liouville operators. It cites work by Li, Telyakovskiy and Çelik and by Li and Ginting for the weak-solution framework surrounding equation (7). Trureturing refuted Conjecture 6.1 by giving an admissible forcing with two distinct interior zeros of the second derivative.",
+        "revision": "8941b461184e72cc6d9e445e0d5ce9bded8b8ca4",
+        "sha256": "972d381feb04437e9cfe4d3c67c743dcc389c5b141992da7c1bcd66f290c939b"
+      },
+      "state": "preparing",
+      "target_digest": "3c27d9f46a27f1c541c921dce2b35ffe2e93544eaebeb18d5ab8990e640e8d74"
+    }
+  }
 }
